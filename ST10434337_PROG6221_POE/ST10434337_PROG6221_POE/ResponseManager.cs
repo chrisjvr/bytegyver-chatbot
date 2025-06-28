@@ -140,34 +140,39 @@ namespace ST10434337_PROG6221_POE
         public string HelpMessage()
         {
             return @"
-    ByteGyver Help Menu:        
+    🛠 ByteGyver Help Menu 🛠        
 
-    Available Commands:
-    - GameTime: Start Quiz Game
+    👉 What I Can Do:
+    - Just type your question about online safety!
+    - Say things like 'let's play a game' to start a cybersecurity quiz.
+    - Ask me for reminders or set simple tasks.
+    - Type 'help' any time to see this menu again.
 
 ------------------------------------------------
-            Topics I can talk about:
+    🧠 Topics I Can Chat About:
 ------------------------------------------------
-    ~ Password Security:
-    (passwords, logins, authentication, 2FA)
+    🔐 Keeping Your Accounts Safe
+    (strong passwords, login tips, 2FA)
 
-    ~ Phishing Protection:
-    (scams, email fraud, suspicious links)
+    📧 Spotting Scams & Fake Emails
+    (phishing tricks, suspicious messages, staying sharp)
 
-    ~ Safe Browsing:
-    (browser safety, VPNs, HTTPS, tracking)
+    🌍 Browsing the Web Safely
+    (safe websites, secure connections, private browsing)
 
-    ~ Privacy Protection:
-    (data privacy, GDPR, personal information)
+    🙈 Protecting Your Personal Info
+    (online privacy, app permissions, sharing smart)
 
-    ~ Malware Defense:
-    (viruses, ransomware, antivirus)
+    🦠 Avoiding Viruses & Bad Apps
+    (malware, antivirus basics, sketchy downloads)
 
-    ~ Network Security:
-    (Wi-Fi safety, firewalls, routers)
+    📶 Staying Safe on Wi-Fi
+    (public networks, routers, guest Wi-Fi tips)
 ------------------------------------------------
-------------------------------------------------
-    
+
+    👍 Want to try the quiz? Just say:
+    'start game' or 'quiz time'
+
 ";
         }// End HelpMessage()
     }// End Class

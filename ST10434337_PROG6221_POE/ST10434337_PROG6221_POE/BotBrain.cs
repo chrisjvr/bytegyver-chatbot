@@ -18,22 +18,22 @@ namespace ST10434337_PROG6221_POE
     public class BotBrain
     {
         //Define bot Mode: Normal for Leaning , Game for Quiz Game
-        public enum BotMode
-        {
-            Normal,
-            Game
-        }
-        // Selected Bot Mode 
-        private BotMode _currentMode = BotMode.Normal;
+        public enum BotMode { Normal, Game }
+        private BotMode _currentMode = BotMode.Normal; // Default to Normall Q/A Mode
+     
+
+        // Core components
         private BotBrainTopics _botBrainTopics;
         private ResponseManager _responseManager;
+        private QuizManager _quizManager;
+        // Same User instance as in MainWindow.xaml.cs
+        private readonly User _user;
+
 
         // Events - need better comment
         public event EventHandler<BotResponseEventArgs> ResponseReceived;
         public event EventHandler TypingStarted;
-                
-        // Same User instance as in MainWindow.xaml.cs
-        private readonly User _user;
+     
 
         public BotBrain(User user)
         {
@@ -41,107 +41,154 @@ namespace ST10434337_PROG6221_POE
             // Parse same user instance to BotBrainTopics.cs
             _botBrainTopics = new BotBrainTopics(_user);
             _responseManager = new ResponseManager(_user);
-        }
+
+            // Initialize QuizManager with Questions
+            var quizData = new QuizData();
+            quizData.LoadData();
+            _quizManager = new QuizManager(quizData.EasyQuestions, quizData.HardQuestions);
+
+        } // End Constructor
 
 
         public async Task ProcessMessageAsync(string userMessage)
         {
+            /*---------------------------------------------------------------------*/
+            //  -   -   -   -    Typing  -   -   -   -   -    
             // Show typing indicator first
             TypingStarted?.Invoke(this, EventArgs.Empty);
 
             // Simulate thinking time (1-1.5 seconds)
-            var thinkingTime = new Random().Next(750, 1500);
+            var thinkingTime = new Random().Next(650, 1400);
             await Task.Delay(thinkingTime);
 
             /*---------------------------------------------------------------------*/
-            //GET userMessage
+            //  -   -   -   -    Process  -   -   -   -   -   
 
-            // PROCESS responce  Test
-            // response = GenerateResponse(userMessage);
-            // response is trimmed!
             string response;
-            bool DetectIfInstant = false; // Defaults to typing
+            bool detectInstant = false; // Defaults to typing
 
 
-            switch (_currentMode)
-            {
-                case BotMode.Normal:
-                    response = HandleNormalMode(userMessage, out DetectIfInstant);
-                    break;
+            if (_currentMode == BotMode.Normal)
+                response = HandleNormalMode(userMessage, out detectInstant);
+            else
+                response = HandleGameMode(userMessage);
 
-                case BotMode.Game:
-                    response = HandleGameMode(userMessage);
-                    break;
-
-                default:
-                    response = "Unknown mode";
-                    break;
-
-            }
-
-            // SET and send back the responce to 
             /*---------------------------------------------------------------------*/
+            //  -   -   -   -    Return  -   -   -   -   - 
             // Raise the event to send response back to UI
-            ResponseReceived?.Invoke(this, new BotResponseEventArgs(response, DetectIfInstant));
-        }
+            ResponseReceived?.Invoke(this, new BotResponseEventArgs(response, detectInstant));
+        
+        }// End ProcessMessageAsync()
 
-
-        private string HandleNormalMode(string input, out bool DetectIfInstant)
+        // Logic When playing Game or in Game Menu
+        private string HandleGameMode(string input)
         {
-            // defaults to typing, as false
-            DetectIfInstant = false; 
             string lowered = input.ToLower();
 
-            // Check if 'input' is a command, greeting and such
-            //For each case detect if and return string answer
+            // If we're in the middle of a quiz question
+            if (_quizManager.IsExpectingAnswer)
+            {
+                return _quizManager.ProcessAnswer(input);
+            }
 
+            // Handle menu selections
+            if (lowered is "1" or "easy" or "easymode")
+            {
+                _quizManager.StartNewGame(GameMode.Easy);
+                return _quizManager.GetNextQuestion();
+            }
+
+            if (lowered is "2" or "hard" or "hardmode")
+            {
+                _quizManager.StartNewGame(GameMode.Hard);
+                return _quizManager.GetNextQuestion();
+            }
+
+            if (lowered is "3" or "view stats" or "stats")
+                return _quizManager.GetStats()+"\n\n What would you like to do next?";
+
+            if (lowered.Contains("exit") || lowered.Contains("normal"))
+            {
+                _currentMode = BotMode.Normal;// use btter -
+                return "Exiting Game Mode. You're back to normal chat.\n Ask me anything about Cybersecurity!";
+            }
+            // After processing any command show menu, if not in a Question!
+            if (!_quizManager.IsExpectingAnswer)
+            {
+                return RespondWithGameMenu();
+            }
+
+            // Default game menu
+            return RespondWithGameMenu();
+
+        }// End HandleGameMode()
+
+
+        private string RespondWithGameMenu()
+        {
+            return "🎮 Game Mode Menu:" +
+                "\n1. Easy Mode" +
+                "\n2. Hard Mode" +
+                "\n3. View Stats" +
+                "\n4. Exit Game Mode" +
+                "\n(Type a number '1', OR type the word 'view stats' etc.)";
+
+        }// End RespondWithGameMenu()
+
+        // Logic When Q/A with chatbot
+        private string HandleNormalMode(string input, out bool detectInstant)
+        {
+            // Defaults to typing, as false
+            detectInstant = false;
+            string lowered = input.ToLower();
+
+            // Detect: greeting, help
             if (DetectGreeting(lowered))
                 return RespondWithGreeting();
 
             if (DetectHelpRequest(lowered))
             {
-                // Help messages will appreat instantly
-                DetectIfInstant = true;
+                detectInstant = true;
                 return RespondWithHelpMenu();
             }
 
-
+            // Detect: Change to Game mode
             if (DetectBotModeChange(lowered))
-                return RespondWithConfirmBotModeChanged();
-
-            
-
-            // Try to get a answer form BotBrainTopics.cs Formerly BotBrain.cs
-            // parse userMessage and current instance of user
+            {
+                _currentMode = BotMode.Game;
+                return GetGameModeStartMessage() + "\n\n" + RespondWithGameMenu();
+            }
+            // Process input as Q/A 
             string smartResponse = _botBrainTopics.ProcessInput(input);
-
-            // Check if anything meaningful was returned
             if (!string.IsNullOrEmpty(smartResponse))
-            {
                 return smartResponse;
-            }
 
-            // Return fallback/default reponse if no match
+            // All Above Detections Failed: Must be garbage input!
             return $"Hmm, I couldn't understand '{input}'. Maybe try asking for 'help'.";
-        }
+        
+        } // End HandleNormalMode
 
-        private string HandleGameMode(string input)
+        private string GetGameModeStartMessage()
         {
-            if (input.ToLower().Trim() == "exit gamemode")
+            var say = new[]
             {
-                _currentMode = BotMode.Normal;
-                return "Exiting Game Mode. You're back to normal chat.";
-            }
+                "Awesome! Let's play a game! 🕹",
+                "Game time activated! Get ready for a challenge. 🎮",
+                "Let's go! Starting the quiz now. ✨",
+                "Game mode: ON. Time to test your knowledge! 🧠",
+                "Alright! I hope you're ready — the game begins now. �",
+                "Starting the game! Type 'exit gamemode' to leave anytime.",
+                "Here we go! I'll ask the questions — you give the answers. 🔍",
+                "Let's get competitive! You vs. me. Ready? 🥊"
+            };
 
-            // do logic for game mode here
+            return say[new Random().Next(say.Length)];
+        }// End GetGameModeStartMessage()
 
-            return "HandleGameMode No Return";
-        }
+
 
         /*---------------------------------------------------------------------------------------------------------------------*/
         // NormalMode Methods:
-
-        // ReponceManager.cs should contain all bot responces and messages even if not the facts ;)
 
         // Detect
         private bool DetectGreeting(string input)
@@ -233,26 +280,8 @@ namespace ST10434337_PROG6221_POE
                 input.Contains(greet, StringComparison.OrdinalIgnoreCase));
         }// End DetectHelpRequest()
 
-        // RespondWith
-        private string RespondWithConfirmBotModeChanged()
-        {
-            var switchMode = new[]
-            {
-                "Awesome! Let's play a game! 🕹",
-                "Game time activated! Get ready for a challenge. 🎮",
-                "Let’s go! Starting the quiz now. ✨",
-                "Game mode: ON. Time to test your knowledge! 🧠",
-                "Alright! I hope you’re ready — the game begins now. 🏁",
-                "Starting the game! Type 'exit gamemode' to leave anytime.",
-                "Here we go! I’ll ask the questions — you give the answers. 🔍",
-                "Let’s get competitive! You vs. me. Ready? 🥊"
-            };
-            // Pick a random greeting
-            var random = new Random();
-            return switchMode[random.Next(switchMode.Length)];
 
-        }// End RespondWithGreeting()
-
+        /*-------------------------------------------------------------------------------------------*/
 
     }// End Class
 

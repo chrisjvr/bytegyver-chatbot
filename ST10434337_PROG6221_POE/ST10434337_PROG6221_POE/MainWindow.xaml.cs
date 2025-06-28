@@ -1,10 +1,10 @@
-﻿
+﻿using Christopher;
 using ST10434337_PROG6221_POE;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 
-namespace ST10434337_PROG6221_POE`
+namespace ST10434337_PROG6221_POE
 {
     public partial class MainWindow : Window
     {
