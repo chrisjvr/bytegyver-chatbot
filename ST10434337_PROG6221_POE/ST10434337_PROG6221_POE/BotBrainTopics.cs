@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace ST10434337_PROG6221_POE
 {
     public class BotBrainTopics
@@ -148,7 +143,7 @@ namespace ST10434337_PROG6221_POE
         // DetectTopic
         private string DetectTopic(string input)
         {
-            var topicKeywords = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+            var topicKeywords = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase) // (Code Monkey, 2024)
             {
                 ["password"] = new[] {
                     "password", "passwords", "login", "log in", "log me in", "sign in",
@@ -217,7 +212,7 @@ namespace ST10434337_PROG6221_POE
         // Detects the tone/emotion of user input
         private string DetectUserTone(string input)
         {
-            input = input.ToLower();
+            input = input.ToLower();// (Code Monkey, 2024)
 
             if (new[] { "worried", "scared", "nervous", "afraid" }.Any(w => input.Contains(w)))
                 return "worried";
@@ -232,7 +227,7 @@ namespace ST10434337_PROG6221_POE
         // Generates a prefix sentence based on user tone and topic
         private string GenerateEmpatheticPrefix(string tone, string topic)
         {
-            string topicDescription = topic.ToLower() switch
+            string topicDescription = topic.ToLower() switch // (Code Monkey, 2024)
             {
                 "password" => "Passwords are your first line of defense online.",
                 "malware" => "Malware can be sneaky, but you can outsmart it.",

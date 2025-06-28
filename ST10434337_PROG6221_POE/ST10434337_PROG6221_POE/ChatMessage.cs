@@ -14,7 +14,7 @@ namespace ST10434337_PROG6221_POE
     }
 
     // ChatMessage represents one message in the chat
-    public class ChatMessage : INotifyPropertyChanged
+    public class ChatMessage : INotifyPropertyChanged // (Payload, 2021) for all and (Metalama Team, 2024)
     {
         // Backing fields for each property
         private string _sender;
@@ -77,10 +77,10 @@ namespace ST10434337_PROG6221_POE
             {
                 return Type switch
                 {
-                    MessageType.User => new SolidColorBrush(Color.FromRgb(0, 123, 255)),        // Blue
-                    MessageType.Bot => new SolidColorBrush(Color.FromRgb(248, 249, 250)),       // Light gray
-                    MessageType.System => new SolidColorBrush(Color.FromRgb(255, 193, 7)),      // Yellow
-                    MessageType.Typing => new SolidColorBrush(Color.FromRgb(240, 240, 240)),    // Lighter gray
+                    MessageType.User => new SolidColorBrush(Color.FromRgb(0, 123, 255)), // Blue
+                    MessageType.Bot => new SolidColorBrush(Color.FromRgb(248, 249, 250)), // Light gray
+                    MessageType.System => new SolidColorBrush(Color.FromRgb(255, 193, 7)), // Yellow
+                    MessageType.Typing => new SolidColorBrush(Color.FromRgb(240, 240, 240)), // Lighter gray
                     _ => new SolidColorBrush(Colors.LightGray)
                 };
             }
@@ -93,10 +93,10 @@ namespace ST10434337_PROG6221_POE
             {
                 return Type switch
                 {
-                    MessageType.User => new SolidColorBrush(Colors.White),                       // White on blue
-                    MessageType.Bot => new SolidColorBrush(Color.FromRgb(52, 58, 64)),           // Dark gray
-                    MessageType.System => new SolidColorBrush(Color.FromRgb(52, 58, 64)),        // Same
-                    MessageType.Typing => new SolidColorBrush(Color.FromRgb(108, 117, 125)),     // Medium gray
+                    MessageType.User => new SolidColorBrush(Colors.White), // White on blue
+                    MessageType.Bot => new SolidColorBrush(Color.FromRgb(52, 58, 64)), // Dark gray
+                    MessageType.System => new SolidColorBrush(Color.FromRgb(52, 58, 64)), // Same
+                    MessageType.Typing => new SolidColorBrush(Color.FromRgb(108, 117, 125)), // Medium gray
                     _ => new SolidColorBrush(Colors.Black)
                 };
             }
@@ -109,10 +109,10 @@ namespace ST10434337_PROG6221_POE
             {
                 return Type switch
                 {
-                    MessageType.User => HorizontalAlignment.Right,    // User messages go to the right
-                    MessageType.Bot => HorizontalAlignment.Left,      // Bot messages to the left
+                    MessageType.User => HorizontalAlignment.Right, // User messages go to the right
+                    MessageType.Bot => HorizontalAlignment.Left, // Bot messages to the left
                     MessageType.System => HorizontalAlignment.Center, // System messages centered
-                    MessageType.Typing => HorizontalAlignment.Left,   // Typing indicator aligned like bot
+                    MessageType.Typing => HorizontalAlignment.Left, // Typing indicator aligned like bot
                     _ => HorizontalAlignment.Left
                 };
             }
@@ -124,7 +124,7 @@ namespace ST10434337_PROG6221_POE
         // Tells the UI to update when a property changes
         protected virtual void OnPropertyChanged(string propertyName)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));// (Code Monkey, 2024)
         }
     }
 }

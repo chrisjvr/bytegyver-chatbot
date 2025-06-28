@@ -5,7 +5,8 @@ namespace ST10434337_PROG6221_POE
 {
     public static class Startup
     {
-        private static readonly MediaPlayer _mediaPlayer = new MediaPlayer();
+        // soundplayer didnt work
+        private static readonly MediaPlayer _mediaPlayer = new MediaPlayer(); // (The WPF Tutorial, n.d.)
 
         public static string AskUserName()
         {
@@ -78,7 +79,7 @@ namespace ST10434337_PROG6221_POE
                                   |___/       
                                                                  
     Cybersecurity Awareness Assistant
-";
+"; // (Patorjk.com, n.d)
 
         }// End WelcomeAscii()
 

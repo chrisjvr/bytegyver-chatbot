@@ -8,7 +8,7 @@ namespace ST10434337_PROG6221_POE
 {
 
     // Inside file for tidyness
-    public class EasyQuestion : IQuizQuestion
+    public class EasyQuestion : IQuizQuestion // (Code Monkey, 2024)
     {
         public string Question { get; set; } = string.Empty; // Initialise as empty
         public bool AnswerIsTrue { get; set; }
@@ -16,7 +16,7 @@ namespace ST10434337_PROG6221_POE
     }
 
     // Inside file for tidyness
-    public class HardQuestion : IQuizQuestion
+    public class HardQuestion : IQuizQuestion // (Code Monkey, 2024)
     {
         public string Question { get; set; } = string.Empty;
         public string CorrectAnswer { get; set; } = string.Empty;
@@ -26,7 +26,7 @@ namespace ST10434337_PROG6221_POE
 
         public List<string> GetShuffledChoices()
         {
-            return Choices.OrderBy(c => Guid.NewGuid()).ToList();
+            return Choices.OrderBy(c => Guid.NewGuid()).ToList(); // (Code Monkey, 2024)
         }
 
         public bool IsCorrect(string selectedChoice)
@@ -36,7 +36,7 @@ namespace ST10434337_PROG6221_POE
     }
 
     // Inside file for tidyness
-    public interface IQuizQuestion
+    public interface IQuizQuestion // (Code Monkey, 2024)
     {
         string Question { get; }
     }
@@ -51,7 +51,7 @@ namespace ST10434337_PROG6221_POE
         {
             #region Populate EasyMode Questions
             // Easy Mode Questions
-            EasyQuestions.AddRange(new List<EasyQuestion>
+            EasyQuestions.AddRange(new List<EasyQuestion> // (Code Monkey, 2024)
             {
                 new()
                 {
@@ -149,7 +149,7 @@ namespace ST10434337_PROG6221_POE
             #region Populate HardMode Questions
 
             // Hard Mode Questions
-            HardQuestions.AddRange(new List<HardQuestion>
+            HardQuestions.AddRange(new List<HardQuestion> // (Code Monkey, 2024)
         {
             new()
             {
@@ -353,7 +353,7 @@ namespace ST10434337_PROG6221_POE
         }// End LoadData()
 
 
-        public void ShuffleAll()
+        public void ShuffleAll() // (Code Monkey, 2024)
         {
             EasyQuestions = EasyQuestions.OrderBy(q => Guid.NewGuid()).ToList();
             HardQuestions = HardQuestions.OrderBy(q => Guid.NewGuid()).ToList();

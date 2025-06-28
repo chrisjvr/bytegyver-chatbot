@@ -17,7 +17,7 @@ namespace ST10434337_PROG6221_POE
         public bool IsExpectingAnswer { get; private set; }
         private int _currentScore;
         private int _currentQuestionIndex;
-        private readonly Random _random = new();
+        private readonly Random _random = new();  // (Microsoft, 2024)
         private bool _gameActive = false;
 
         // Question pools
@@ -54,7 +54,7 @@ namespace ST10434337_PROG6221_POE
             _gameActive = true;
 
             // Shuffle and select 10 questions for the game
-            if (mode == GameMode.Easy)
+            if (mode == GameMode.Easy) // (Code Monkey, 2024)
             {
                 _currentEasyQuestions = _easyQuestions
                     .OrderBy(q => _random.Next())
@@ -71,8 +71,8 @@ namespace ST10434337_PROG6221_POE
         }// End StartNewGame() 
 
 
-        public string GetNextQuestion()
-        {
+        public string GetNextQuestion() // (Code Monkey, 2024)
+        { 
             if (CurrentMode == GameMode.Easy && _currentQuestionIndex < _currentEasyQuestions.Count)
             {
                 var question = _currentEasyQuestions[_currentQuestionIndex];
@@ -102,7 +102,7 @@ namespace ST10434337_PROG6221_POE
             if (CurrentMode == GameMode.Easy) // True/False
             {
                 var question = _currentEasyQuestions[_currentQuestionIndex];
-                bool? userAnswer = input switch
+                bool? userAnswer = input switch // (Code Monkey, 2024)
                 {
                     "true" or "t" or "yes" => true,
                     "false" or "f" or "no" => false,
@@ -200,7 +200,7 @@ namespace ST10434337_PROG6221_POE
         }//End GameOverMessage()
 
         // End of Game round Feedback per score for EasyMode
-        private string GetEasyModeFeedback(int score)
+        private string GetEasyModeFeedback(int score) 
         {
             if (score >= 8) return "Great job! 🔐 You've got a solid grip on the basics — like a secure password, your knowledge is strong and reliable 💪💻 Keep it up!";
             if (score >= 6) return "Almost there! 🔍 You're definitely picking up the core concepts — just a few slips, but you're on the right track. Keep asking questions, and you'll be locking things down like a pro! 🔐✅";

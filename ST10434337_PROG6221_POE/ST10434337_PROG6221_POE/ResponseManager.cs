@@ -11,7 +11,7 @@ namespace ST10434337_PROG6221_POE
     {
         /*can you give me a list of 5 topics that are relevant to cover I have hacked, passwords, phising scams, malware, privacy, browsing*/
 
-        private readonly Dictionary<string, List<string>> _topicResponses;
+        private readonly Dictionary<string, List<string>> _topicResponses;  // (Microsoft, 2024)
 
         private readonly User _user;
 
@@ -22,7 +22,7 @@ namespace ST10434337_PROG6221_POE
 
 
             // Initialize Dictonary with responses
-            _topicResponses = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase)
+            _topicResponses = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase) // (Microsoft, 2024)
             {
                 ["password"] = new List<string>
                 {
@@ -128,7 +128,7 @@ namespace ST10434337_PROG6221_POE
             var responses = _topicResponses[topic];
 
             // Select a random response
-            var random = new Random();
+            var random = new Random(); // (Microsoft, 2024)
             string chosenResponse = responses[random.Next(responses.Count)];
 
             // Replace any "{userName}" placeholders with actual user name
@@ -143,9 +143,9 @@ namespace ST10434337_PROG6221_POE
     🛠 ByteGyver Help Menu 🛠        
 
     👉 What I Can Do:
-    - Just type your question about online safety!
-    - Say things like 'let's play a game' to start a cybersecurity quiz.
-    - Ask me for reminders or set simple tasks.
+    - Ask cybersecurity questions (e.g., 'How to make strong passwords?')
+    - Task management (see 📝 Task Commands below)
+    - Play cybersecurity quiz ('start game')
     - Type 'help' any time to see this menu again.
 
 ------------------------------------------------
@@ -168,6 +168,14 @@ namespace ST10434337_PROG6221_POE
 
     📶 Staying Safe on Wi-Fi
     (public networks, routers, guest Wi-Fi tips)
+------------------------------------------------
+     📝 Task Commands:
+------------------------------------------------
+• add task [title] - Add new task with prompts
+• list tasks - Show all your tasks
+• remove task [title] - Delete a task
+• tasks due - Show overdue tasks
+------------------------------------------------
 ------------------------------------------------
 
     👍 Want to try the quiz? Just say:

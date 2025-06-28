@@ -1,8 +1,8 @@
 ﻿using Christopher;
-using ST10434337_PROG6221_POE;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace ST10434337_PROG6221_POE
 {
@@ -12,6 +12,10 @@ namespace ST10434337_PROG6221_POE
         private BotBrain _botBrain;
         private ChatMessage _currentTypingMessage;
         private User _user = new User();
+        private TaskManager _taskManager;
+
+        // Uses win.Threading
+        private DispatcherTimer _reminderTimer;
 
 
 
@@ -23,7 +27,7 @@ namespace ST10434337_PROG6221_POE
 
         private void InitializeChat()
         {
-            _messages = new ObservableCollection<ChatMessage>();
+            _messages = new ObservableCollection<ChatMessage>();// (Metalama Team, 2024)
             MessageHistoryList.ItemsSource = _messages;
             // Share same user instance
             _botBrain = new BotBrain(_user);
@@ -60,7 +64,7 @@ namespace ST10434337_PROG6221_POE
 
 
         // Press Enter to send message, handle UI and sent to BrainBot.cs
-        private async System.Threading.Tasks.Task SendMessage()
+        private async System.Threading.Tasks.Task SendMessage() // (Microsoft, 2024)
         {
             string userMessage = ChatInput.Text.Trim();
 
@@ -122,7 +126,7 @@ namespace ST10434337_PROG6221_POE
             });
         }
 
-        private void ShowTypingIndicator()
+        private void ShowTypingIndicator() // (Metalama Team, 2024)
         {
             _currentTypingMessage = new ChatMessage
             {
@@ -136,7 +140,7 @@ namespace ST10434337_PROG6221_POE
             ScrollToBottom();
         }
 
-        private async System.Threading.Tasks.Task SimulateTyping(string response)
+        private async System.Threading.Tasks.Task SimulateTyping(string response) // (Microsoft, 2024)
         {
             if (_currentTypingMessage != null)
             {
@@ -192,5 +196,7 @@ namespace ST10434337_PROG6221_POE
                 MessageHistoryList.ScrollIntoView(_messages[_messages.Count - 1]);
             }
         }
+
+
     }
 }
