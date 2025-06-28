@@ -1,0 +1,18 @@
+tutorialsEU, 2021.  C# GUI Tutorial using WPF | XAML | - Windows Presentation Foundation. [video online] Available at: https://www.youtube.com/watch?v=oSeYvMEH7jc [Accessed 28 June 2025]
+(tutorialsEU, 2021)
+Payload, 2021. WPF INotifyPropertyChanged and Databinding [online video] Available at: https://www.youtube.com/watch?v=gOf2FZ6dkbU [Accessed 23 June 2025].
+(Payload, 2021)
+Metalama Team, 2024. 4 Ways to Implement INotifyPropertyChanged. [online] PostSharp Blog. Available at: https://blog.postsharp.net/inotifypropertychanged?utm_source=chatgpt.com [Accessed 23 June 2025]
+(Metalama Team, 2024)
+Microsoft, 2024. System.Threading.Tasks.Task Class (System.Threading.Tasks). [online] Microsoft Learn. Available at: https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=net-9.0 [Accessed 23 June 2025].
+Microsoft, 2024. Dictionary<TKey,TValue> Class (System.Collections.Generic). [online] Microsoft Learn. Available at: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-9.0&viewFallbackFrom=net-8.0 [Accessed 23 June 2025].
+thenewboston, 2011. C# Beginners Tutorial - 153 - Ref and Out Keywords [online video] Avaliable at: https://www.youtube.com/watch?v=ZcouA7mu2aQ  [Accessed 23 June 2025].
+(thenewboston, 2011)
+Code Monkey, 2024. Learn C# FREE Tutorial Course Beginner to Advanced! [2025 - 12 HOURS] [online video]. Avaliable at: https://www.youtube.com/watch?v=qZpMX8Re_2Q[Accessed 23 June 2025].
+(Code Monkey, 2024)
+The WPF Tutorial, n.d. Playing Audio. [online] Available at: https://wpf-tutorial.com/audio-video/playing-audio/ [Accessed 23 June 2025].
+Patorjk.com, n.d. Text to ASCII Art Generator (TAAG). [online] Available at: https://patorjk.com/software/taag/ [Accessed 23 June 2025].
+
+
+
+Video Link https://youtu.be/2OYrOjdKssQ
