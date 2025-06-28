@@ -1,6 +1,4 @@
-Here's a comprehensive README.md file for your Cybersecurity Awareness Assistant chatbot:
 
-```markdown
 # ByteGyver - Cybersecurity Awareness Assistant 🤖🔒
 
 ![Cybersecurity Assistant](https://img.icons8.com/color/96/000000/security-checked.png)
@@ -107,22 +105,10 @@ Bot: 🧠 Question 1:
      C) Save in browser  
      D) Memorize them all  
      (Reply A-D)
-```
 
----
 
 > "Security is not a product, but a process." - Bruce Schneier
 
 Start chatting with ByteGyver to boost your cybersecurity knowledge today! 🔐
-```
 
-This README includes:
-1. Clear feature overview
-2. Usage instructions for all major functions
-3. Command cheat sheet
-4. Example conversations
-5. Visual emoji markers for better scanning
-6. Organized by interaction type (Q&A, game, tasks)
-7. Technical note about the implementation
 
-You can customize the emojis, add screenshots, or include more specific examples from your actual bot responses if needed. The structure makes it easy for users to quickly find how to use each feature.
